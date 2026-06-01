@@ -236,23 +236,43 @@ export default async function LogbookPage({ searchParams }: LogbookPageProps) {
         </div>
       </section>
 
-      <Card
-        title="Statistiche procedure"
-        description="Totali cumulativi per tipo di procedura (somma delle quantità registrate)."
-      >
-        {stats.procedureTotals.length === 0 ? (
-          <p className="text-sm text-muted-foreground">Nessuna procedura registrata.</p>
-        ) : (
-          <ul className="divide-y divide-border">
-            {stats.procedureTotals.map((row) => (
-              <li key={row.label} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
-                <span className="text-sm font-medium text-foreground">{row.label}</span>
-                <span className="font-mono text-sm tabular-nums text-muted-foreground">{row.total}</span>
-              </li>
-            ))}
-          </ul>
-        )}
-      </Card>
+      <div className="grid gap-6 lg:grid-cols-2">
+        <Card
+          title="Statistiche per categoria"
+          description="Totali cumulativi per area formativa (somma delle quantità registrate)."
+        >
+          {stats.categoryTotals.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nessuna procedura registrata.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {stats.categoryTotals.map((row) => (
+                <li key={row.label} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <span className="text-sm font-medium text-foreground">{row.label}</span>
+                  <span className="font-mono text-sm tabular-nums text-muted-foreground">{row.total}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+
+        <Card
+          title="Statistiche procedure"
+          description="Totali cumulativi per tipo di procedura (somma delle quantità registrate)."
+        >
+          {stats.procedureTotals.length === 0 ? (
+            <p className="text-sm text-muted-foreground">Nessuna procedura registrata.</p>
+          ) : (
+            <ul className="divide-y divide-border">
+              {stats.procedureTotals.map((row) => (
+                <li key={row.label} className="flex items-center justify-between gap-4 py-3 first:pt-0 last:pb-0">
+                  <span className="text-sm font-medium text-foreground">{row.label}</span>
+                  <span className="font-mono text-sm tabular-nums text-muted-foreground">{row.total}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
     </div>
   );
 }
